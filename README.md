@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-![My Screen](./temp_images/screenshot.png)
+![My Screen](./temp_images/screenshot.jpg)
 
 =======
 >>>>>>> 862716435a7d81bc34a5879bc555358f481e93e4
