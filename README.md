@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 ![My Screen](./temp_images/screenshot.png)
 
+=======
+>>>>>>> 862716435a7d81bc34a5879bc555358f481e93e4
 # ART SPACE PROJECT by Pavel Nedelchev
 
 ### This is a project that includes the following technologies:
