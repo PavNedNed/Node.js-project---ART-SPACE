@@ -1,0 +1,24 @@
+{{setTitle 'Login'}}
+
+<main>
+    <div class="container">
+      <div class="form-shell">
+        <h1>Login</h1>
+        <p class="page-lead">Welcome back to ArtSpace.</p>
+
+        <form class="form" method="POST">
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" value="{{data.email}}"/>
+          </label>
+
+          <label>
+            Password
+            <input type="password" name="password" placeholder="••••••••" />
+          </label>
+
+          <button class="btn" type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+  </main>

@@ -1,0 +1,43 @@
+{{setTitle 'Edit page'}}
+
+<main>
+    <div class="container">
+      <div class="form-shell">
+        <h1>Edit Artwork</h1>
+        <p class="page-lead">Update your published artwork details.</p>
+
+        <form class="form" method="POST">
+          <label>
+            Title
+            <input type="text" name="title" value="{{artwork.title}}" />
+          </label>
+
+          <label>
+            Technique
+            <input type="text" name="technique" value="{{artwork.technique}}" />
+          </label>
+
+          <label>
+            Image URL
+            <input type="text" name="imageUrl" value="{{artwork.imageUrl}}" />
+          </label>
+
+          <label>
+            Certificate of Authenticity
+            <select name="certificate">
+              {{#each certificateOptions}}
+                <option {{this.selected}}>{{this.value}}</option>
+              {{/each}}
+            </select>
+          </label>
+
+          <label>
+            Description
+            <textarea name="description">{{artwork.description}}</textarea>
+          </label>
+
+          <button class="btn" type="submit">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </main>

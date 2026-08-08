@@ -1,0 +1,38 @@
+{{setTitle 'Register'}}
+
+<main>
+  <div class="container">
+    <div class="form-shell">
+      <h1>Register</h1>
+      <p class="page-lead">Create an account and start publishing artworks.</p>
+
+      <!-- Error example:
+        <div class="alert">Passwords do not match.</div>
+        -->
+
+      <form class="form" method="POST">
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" value="{{data.email}}" />
+        </label>
+
+        <label>
+          Username
+          <input type="text" name="username" placeholder="artist1" value="{{data.username}}" />
+        </label>
+
+        <label>
+          Password
+          <input type="password" name="password" placeholder="••••••••" />
+        </label>
+
+        <label>
+          Repeat Password
+          <input type="password" name="rePassword" placeholder="••••••••" />
+        </label>
+
+        <button class="btn" type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,40 @@
+{{setTitle 'Home'}}
+
+<section class="hero">
+    <div class="container hero-content">
+      <h1>ArtSpace</h1>
+      <p>Discover original artworks, support artists, and share your own creations with a growing community of collectors and creators.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Latest Artworks</h2>
+          <p>The three most recently published pieces</p>
+        </div>
+        <a class="btn btn-secondary" href="/artwork/catalog">View Catalog</a>
+      </div>
+      <section class="cards">
+      {{#each artworks}}
+      
+        <article class="card">
+          <div class="card-media">
+            <img src="{{this.imageUrl}}" alt="{{this.title}}" />
+          </div>
+          <div class="card-body">
+            <h3>{{this.title}}</h3>
+            <p class="meta">Technique: {{this.technique}}</p>
+            <div class="card-actions">
+              <a class="btn" href="/artwork/{{this.id}}">Details</a>
+            </div>
+          </div>
+        </article>
+        {{else}}
+        <div class="empty">No artworks yet.</div>
+        {{/each}}
+
+        </section>
+    </div>
+  </main>

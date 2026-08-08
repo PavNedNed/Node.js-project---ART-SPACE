@@ -1,0 +1,30 @@
+{{setTitle 'Catalog page'}}
+
+<main>
+    <div class="container">
+      <div class="page-intro">
+        <h1 class="page-title">Catalog</h1>
+        <p class="page-lead">Browse every artwork published on ArtSpace.</p>
+      </div>
+
+      <section class="cards">
+        {{#each artworks}}
+        <article class="card">
+          <div class="card-media">
+            <img src="{{this.imageUrl}}" alt="{{this.title}}" />
+          </div>
+          <div class="card-body">
+            <h3>{{this.title}}</h3>
+            <p class="meta">Technique: {{this.technique}}</p>
+            <div class="card-actions">
+              <a class="btn" href="/artwork/{{this.id}}">Details</a>
+            </div>
+          </div>
+        </article>
+        {{else}}
+        <div class="empty">There are no artworks in the catalog yet.</div>
+        {{/each}}
+        
+      </section>
+    </div>
+  </main>

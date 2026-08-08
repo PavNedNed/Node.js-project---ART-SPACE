@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  username       String    @unique
+  password       String
+
+  createdAt      DateTime  @default(now())
+
+  // One-to-many (owned artworks)
+  artworks       Artwork[]
+
+  // Many-to-many (liked artworks)
+  likedArtworks  Artwork[] @relation("ArtworkLikes")
+
+  @@map("users")
+}
+
+model Artwork {
+  id           String    @id @default(cuid())
+  title        String
+  technique    String
+  imageUrl     String
+  certificate  String
+  description  String
+
+  createdAt    DateTime  @default(now())
+
+  // Owner
+  authorId     String
+  author       User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  // Users who liked this artwork
+  likedBy      User[]    @relation("ArtworkLikes")
+
+  @@map("artworks")
+}

@@ -1,0 +1,71 @@
+{{setTitle 'Details page'}}
+
+<main>
+    <div class="container details-layout">
+      <div class="details-media">
+        <img src="{{artwork.imageUrl}}" alt="{{artwork.title}}" />
+      </div>
+
+      <section class="details-panel">
+        <h1>{{artwork.title}}</h1>
+        <p class="page-lead">{{artwork.title}} is a {{artwork.technique}} artwork created by {{authorName}}.</p>
+
+        <ul class="details-list">
+          <li>
+            <span class="label">Technique</span>
+            <strong>{{artwork.technique}}</strong>
+          </li>
+          <li>
+            <span class="label">Certificate</span>
+            <strong>{{artwork.certificate}}</strong>
+          </li>
+          <li>
+            <span class="label">Author</span>
+            <strong>{{authorName}}</strong>
+          </li>
+          <li>
+            <span class="label">Likes</span>
+            <strong>{{likesCount}}</strong>
+          </li>
+          <li>
+            <span class="label">Liked by</span>
+            
+            <span>
+              {{#if people_liked.length}}
+                  {{#each people_liked}}
+                    {{username}}{{#unless @last}}, {{/unless}}
+                  {{/each}}
+              {{else}}
+                  No collectors yet
+              {{/if}}
+            </span>
+          </li>
+          <li>
+            <span class="label">Description</span>
+            <span>{{artwork.description}}</span>
+          </li>
+        </ul>
+
+
+        {{#if user}}
+          {{#if isOwner}}
+          <div class="btn-row">
+            <a class="btn" href="/artwork/{{artwork.id}}/edit">Edit</a>
+            <a class="btn btn-danger" href="/artwork/{{artwork.id}}/delete">Delete</a>
+          </div>
+          {{else if hasLiked}}
+            <p class="alert alert-success">You have already liked this artwork.</p>
+            <div class="btn-row">
+              <a class="btn btn-secondary" href="/artwork/catalog">Back to Catalog</a>
+            </div>
+          {{else}}
+            <div class="btn-row">
+              <a class="btn" href="/artwork/{{artwork.id}}/like">Like</a>
+              <a class="btn btn-secondary" href="/artwork/catalog">Back to Catalog</a>
+            </div>
+          {{/if}}
+        {{/if}}
+       
+      </section>
+    </div>
+  </main>
